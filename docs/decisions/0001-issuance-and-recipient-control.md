@@ -53,6 +53,7 @@ This is a preference awaiting explicit ratification, not yet an adopted protocol
 ## Research and proposal links
 
 - [Issuance, recipient control, and spam](../working/issuance-consent-and-spam.md)
+- [Issuance, display, and spam prior art](../research/2026-08-11-issuance-display-and-spam.md)
 - [Threat model](../working/threat-model.md)
 - [Open questions](../working/open-questions.md)
 - [Landscape](../research/2026-08-11-landscape.md)

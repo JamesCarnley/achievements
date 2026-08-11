@@ -127,12 +127,21 @@ Curator lists require provenance, scope, version, update basis, and explicit cli
 A default client view might show:
 
 - locally pinned or portably adopted achievements prominently;
-- recognized but unacknowledged awards in an inbox;
-- unknown assertions behind a spam or “all records” view;
+- recognized automatic awards in the normal profile without per-award approval;
+- unknown assertions in an inert, collapsed inbox visible to the subject, but not on the ordinary third-party profile;
 - hidden, rejected, disputed, or sensitive records only under explicit user control; and
 - the exact reason a record is recognized or filtered.
 
-Raw protocol access must remain possible even when a client filters aggressively.
+Raw protocol access must remain possible even when a client filters aggressively. An explicit raw explorer may expose every public assertion, but must distinguish issuer speech from holder acceptance and avoid automatically rendering adversarial metadata.
+
+This four-lane projection is the current **RECOMMENDATION**, not an owner ruling:
+
+1. holder-featured;
+2. recognized automatic;
+3. unreviewed, owner-only by default; and
+4. filtered or unsafe.
+
+Wallet and marketplace prior art generally keeps unknown or hidden material off the public social profile while preserving it in a hidden tab, raw transfer history, or explorer. Showing hostile names and images at the bottom of every third-party profile would still allow profile graffiti.
 
 ## Account abstraction requirements
 
@@ -166,6 +175,8 @@ Queries must keep `issuedTo(subject)`, `adoptedBy(subject)`, and policy-derived 
 **OWNER, provisional:** Prefer model 1—permissionless unsolicited assignment—because it preserves automatic app/game issuance without prior subject authorization. Scoped standing authorization could provide similar UX under a claim/adoption model, but adds onboarding, scope, and revocation semantics.
 
 **RECOMMENDATION:** Adopt a push-capable assertion layer plus separate recipient-response, recognition, and presentation layers. Also support pull claims, signed vouchers, scoped standing authorization, derived results, and private credentials as complementary paths.
+
+The current researched display recommendation is to show recognized public achievements automatically, require no per-achievement holder ceremony, and keep unknown assertions out of the ordinary third-party profile. The holder can inspect them, and any reader can deliberately enter a raw explorer. See [issuance, display, and spam prior art](../research/2026-08-11-issuance-display-and-spam.md).
 
 ## Still unresolved
 

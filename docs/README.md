@@ -37,6 +37,7 @@ Keep factual and normative authority separate:
 ### Evidence
 
 - [Introductory landscape, 2026-08-11](research/2026-08-11-landscape.md)
+- [Issuance, display, and spam prior art, 2026-08-11](research/2026-08-11-issuance-display-and-spam.md)
 
 ### Decisions
 
