@@ -1,6 +1,11 @@
 # Working requirements
 
-**Status:** Gate 1 draft. These requirements are proposed for review, not yet frozen. “Candidate MUST” means a Gate 1 acceptance criterion only if later ratified; no item in this file is currently ratified.
+**Status:** Gate 1 draft. The two items under “Ratified MUST” are owner-ratified inputs. All remaining items are proposed for review and are not yet frozen.
+
+## Ratified MUST
+
+- EAP is Ethereum-native: Ethereum Mainnet and Ethereum L2s are its authoritative data domains. Generic cross-chain and non-blockchain canonicality are not v1 requirements.
+- Existing POAPs are represented in an EAP Genesis set so their history and community continuity are not lost.
 
 ## Candidate MUST
 
@@ -8,14 +13,14 @@
 
 - Anyone can publish a project/catalog and immutable achievement definition without a global administrator.
 - Canonical verification and reconstruction must not require one company's API, website, indexer, subgraph, explorer, oracle, or media host.
-- The reference Ethereum core, if adopted, has no proxy, global owner, pause switch, privileged registry, or mutable fee recipient.
+- The EAP Ethereum core has no proxy, global owner, pause switch, privileged registry, or mutable fee recipient.
 - Successor deployments coexist by explicit version; they never silently alter old records.
 - Specifications, schemas, contracts, canonicalization rules, test vectors, and reference implementations have clear open-source licenses.
 
 ### Semantic identity
 
 - Separate publisher/project identity, stable achievement key, immutable definition revision, individual award/assertion identity, evidence, evaluation result, and recipient response.
-- Do not use a mutable URL, token ID, EAS UID, contract address, or chain as the universal semantic identity by default.
+- Do not let a mutable URL, token ID, EAS UID, or contract address alone stand for semantic identity. EAP identifiers retain explicit Ethereum origin and protocol-version provenance.
 - Namespace collisions and hostile project forks remain provenance-qualified rather than resolved by a universal “official app” registry.
 - Anyone may assert under their own provenance, but cannot impersonate another publisher or create a holder-signed acceptance or endorsement.
 - Identical content asserted by different actors remains distinguishable.
@@ -62,13 +67,22 @@
 - Media has explicit licensing/provenance and clients safely handle malicious SVG, HTML, scripts, decompression bombs, and oversized content.
 - Mutable HTTP URLs are not semantic or normative dependencies. Hash-verified HTTP transport or gateways may remain usable.
 
+### POAP Genesis continuity
+
+- Genesis records retain the original POAP chain, deployment, event/drop identity, token identity, and the exact evidence basis used for inclusion.
+- A deterministic cutoff and reproducible manifest or commitment make the closed Genesis corpus independently auditable; later corrections or discoveries are append-only addenda rather than silent mutation.
+- Importing a POAP preserves a provenance-qualified legacy fact. It does not silently claim that a current EAP issuer re-awarded it, that a current account endorses it, or that transferable token ownership has always meant a non-transferable personal achievement.
+- Canonical onchain history outranks convenience archives. Third-party archives may supply metadata and availability evidence but must retain their source, snapshot date, completeness limits, and conflicts.
+- Unminted email reservations, missing media, burned or transferred tokens, disputed mappings, and content-rights uncertainty have explicit outcomes rather than guessed ownership.
+- Gnosis Chain and any other non-L2 POAP origin are historical Genesis inputs, not coequal canonical EAP publication domains. The resulting Genesis commitment and EAP interpretation are published on Ethereum Mainnet or a defined Ethereum L2 authority domain.
+
 ### Queries
 
-- Reconstruct definitions, revisions, awards, issuers, subjects, evidence, lifecycle events, and projections from public primary records or voluntarily disclosed portable bundles. Public reconstruction guarantees do not apply to undisclosed private records.
+- Reconstruct public authoritative definitions, revisions, awards, issuers, subjects, evidence, and lifecycle events from Ethereum primary records. Voluntarily disclosed portable bundles may prove, cache, mirror, or export records but cannot independently create authoritative EAP state. Public reconstruction guarantees do not apply to undisclosed private records.
 - Enumerations are bounded and paginated, with basis and completeness explicit.
 - `UNKNOWN`, absent, omitted by an index, and false remain distinguishable.
 - Independent indexers can be replaced and cross-checked.
-- Cross-chain copies retain their origin and finality basis; copying does not create universal current state.
+- Mainnet/L2 records and legacy imports retain their origin and finality basis; copying or importing does not create universal current state.
 - Every adapter declares which semantics it loses, especially acceptance/adoption, status, privacy, and revision identity.
 
 ## Candidate NICE
@@ -83,12 +97,12 @@
 - Rarity reports that disclose numerator, denominator, population, window, basis, and publisher.
 - Localization, accessibility metadata, and multiple artifact mirrors.
 - Offline verification bundles with explicit freshness limits.
-- Import of preserved POAP metadata and ownership snapshots without claiming the archive is live truth.
+- Reproducible POAP Genesis import tooling, archive comparison, and safe offline galleries.
 
 ## Candidate DEFERRED
 
 - A production zero-knowledge achievement system.
-- Global cross-chain finality proofs.
+- Generalized non-Ethereum cross-chain interoperability and finality proofs.
 - General cryptographic account-recovery protocol design.
 - Onchain storage of all artwork and evidence.
 - A universal economic anti-spam mechanism.
@@ -105,3 +119,4 @@
 - No automatic trust, reputation, authorization, or Sybil-resistance inference from holder sets.
 - No requirement to put every progress update onchain.
 - No promise of permanence without an explicit retention and reconstruction model.
+- No generic chain abstraction that makes Ethereum merely one optional carrier.

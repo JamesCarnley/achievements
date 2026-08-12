@@ -1,6 +1,6 @@
-# Open Achievements Protocol
+# Ethereum Achievement Protocol
 
-Working repository for an open, cross-application achievement and memory protocol for Ethereum and compatible systems.
+Working repository for an open, cross-application achievement and memory protocol for Ethereum Mainnet and Ethereum L2s.
 
 The project aims to combine durable POAP-like memories with Steam/Xbox-style achievements while removing the dependency on one company, hosted API, privileged issuer registry, or upgrade administrator. Any app should be able to publish an achievement catalog. Achievements should remain understandable and verifiable after the original app disappears.
 
@@ -18,26 +18,29 @@ This repository distinguishes:
 
 ## Current owner direction
 
+- **Ethereum Achievement Protocol (EAP)** is the working name. “Achievement” includes event participation and attendance memories such as “Attended ETHDenver 2027,” not only game challenges.
+- EAP is an Ethereum protocol. Ethereum Mainnet and Ethereum L2s are the authoritative data domains; generic cross-chain or non-blockchain portability is not a v1 goal.
 - Credibly neutral, cypherpunk, and CROPS: censorship resistant, open source, private where possible, and secure.
 - Immutable protocol contracts with no global owner or upgrade path after audit and approval.
 - Permissionless creation and use: no global company controls who may define, issue, claim, or display achievements across the protocol. Individual publishers may still control their own criteria and issuer authority.
 - Cross-app discovery and display without making one client, indexer, or curator authoritative.
 - Non-transferable achievement meaning is preferred, while account recovery and controller changes must remain possible.
 - The owner currently leans toward allowing unsolicited assignment, with acknowledgement and display controls handling spam. This is a leaning, not yet a frozen protocol decision.
+- Existing POAPs must be represented in an EAP Genesis set so their history is preserved and existing communities have a continuity path. Exact coverage and treatment of non-public reservations remain open.
 
 ## Working hypothesis
 
-The strongest direction found so far is a carrier-neutral semantic standard with:
+The strongest direction found so far is an Ethereum-native semantic protocol with:
 
 1. stable achievement identities and immutable definition revisions;
 2. append-only award, evidence, correction, revocation, and recipient-response records;
-3. a minimal immutable and adminless Ethereum reference layer;
-4. optional projections into tokens, EAS, Open Badges, Verifiable Credentials, and private proof systems; and
+3. a minimal immutable and adminless Ethereum publication and reconstruction layer;
+4. optional, explicitly lossy projections into tokens, EAS, Open Badges, Verifiable Credentials, and private proof systems; and
 5. optional EFS storage and discovery adapters.
 
 This hypothesis must still be compared honestly against token-first and attestation-first designs.
 
-Cross-app discovery, RPC-only reconstruction, and EFS's exact role remain working recommendations rather than owner-ratified architecture.
+The exact relationship among Mainnet and multiple L2 deployments, RPC-only reconstruction, Genesis mechanics, and EFS's role remain working questions rather than owner-ratified architecture.
 
 ## Repository map
 
@@ -51,8 +54,11 @@ Cross-app discovery, RPC-only reconstruction, and EFS's exact role remain workin
 - [Open questions](docs/working/open-questions.md)
 - [Decision-record rules](docs/decisions/README.md)
 - [Proposed issuance decision](docs/decisions/0001-issuance-and-recipient-control.md)
+- [Ratified Ethereum scope, working name, and POAP Genesis decision](docs/decisions/0002-ethereum-native-scope-name-and-poap-genesis.md)
+- [POAP Genesis working requirements](docs/working/poap-genesis.md)
+- [Proposed next phase](docs/working/next-phase.md)
 - [Documentation status and authority](docs/README.md)
 
 ## Process
 
-The next deliverable is a Gate 1 design review: plain-English model, terminology, product traces, requirements, non-goals, threat model, three architecture frames, falsification criteria, and no more than five owner decisions. Detailed encodings, contracts, state machines, SDK work, or deployment belong to Gate 2 only after the frame is approved.
+The proposed next deliverable is a short authority/CROPS closure followed by the normative data model and trace bakeoff. Competitor evaluation remains a bounded falsification gate. The first executable prototype should test the data model and POAP Genesis import offchain; Solidity begins only after those semantics survive review.

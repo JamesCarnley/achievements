@@ -12,8 +12,12 @@
 | Mutable evaluator | Eligibility meaning changes after issuance | Bind exact evaluator/rule revision and execution basis; preserve raw evidence/results |
 | Proxy or external dependency drift | Same address behaves differently | Record runtime code and proxy implementation where applicable; return `UNKNOWN` when dependencies cannot be reconstructed |
 | Arbitrary callback griefing | Reverts, excessive gas, reentrancy, dependency chains | Keep callbacks outside the universal kernel; cap resources and catch failures in optional evaluators |
-| Replay or duplicate submission | Multiple awards or cross-chain forgery | Domain-separated IDs, nonces, subject/definition binding, explicit repeatability rules |
+| Replay or duplicate submission | Multiple awards or cross-domain forgery | Domain-separated IDs, nonces, subject/definition binding, explicit repeatability rules |
 | Reorg/finality ambiguity | Award based on disappearing state | Record block number, block hash, chain, and stated finality basis |
+| L2 authority confusion | Sequencer-confirmed or bridged data is presented as universally Ethereum-final | Define each authority domain, settlement/finality stage, and copying rule explicitly |
+| Poisoned or incomplete Genesis source | False POAP histories become permanently blessed | Commit exact source inventories and extraction rules; preserve conflicts/unknowns; independently reproduce the corpus |
+| Legacy semantic laundering | Transferable token custody is presented as proof of attendance or earning | Keep mint, custody, transfer, burn, issuer ratification, and holder adoption as separate facts |
+| Legacy media rights confusion | EAP redistributes copyrighted artwork without authority | Record rights status separately from token ownership, availability, and archive-code licensing |
 | Archive/RPC disappearance | Historical proof cannot be recomputed | Portable evidence bundles, multiple mirrors, explicit availability limits, optional succinct proofs |
 | Indexer censorship or omission | Incomplete portfolio or fake absence | Primary-record reconstruction, independent indexers, pagination basis/completeness, `UNKNOWN` distinct from absent |
 | Metadata loss | Meaning/art disappears | Artifact closures, digests, multiple locations, retention planning, import/export tools |
@@ -38,7 +42,7 @@
 - captured curator list;
 - abandoned storage provider;
 - malicious media publisher;
-- chain, bridge, or RPC failure;
+- Ethereum/L2, legacy source-chain, bridge, or RPC failure;
 - compromised admin—if any design still contains one; and
 - well-intentioned client that accidentally converts a contextual badge into global reputation.
 

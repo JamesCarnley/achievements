@@ -30,6 +30,12 @@ Before code reuse, clarify licensing: the Solidity file has an MIT SPDX marker, 
 
 ## Preservation and migration collaborators
 
+### Owner-named Genesis communities
+
+Rocket Pool and ETHStaker are owner-named candidates for early POAP Genesis validation and adoption. A bounded pilot could ask each community to verify exact drop identifiers, metadata digests, and intended meaning before any broader claim of community recognition.
+
+**Boundary:** this records a proposed collaboration path only. No outreach, endorsement, rights grant, or authority to speak for either community has been established.
+
 ### POAP Saver
 
 [POAP Saver](https://github.com/mdws-org/poap-saver) can inform import bundles, content hashing, offline galleries, and large-corpus preservation. Treat snapshots as versioned and not independently audited for completeness or origin authenticity; preserve their explicit gaps and manifests.

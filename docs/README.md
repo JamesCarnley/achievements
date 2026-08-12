@@ -1,6 +1,6 @@
 # Documentation status and authority
 
-These documents preserve the introductory research and design conversation as of 2026-08-11. They are intentionally more durable than chat context, but most are **working notes**, not an approved specification.
+These documents preserve the introductory research and design conversation through 2026-08-12. They are intentionally more durable than chat context, but most are **working notes**, not an approved specification.
 
 ## Authority labels
 
@@ -33,6 +33,8 @@ Keep factual and normative authority separate:
 - [Architecture hypotheses](working/architecture-hypotheses.md)
 - [Collaborators](working/collaborators.md)
 - [Open questions](working/open-questions.md)
+- [POAP Genesis working requirements](working/poap-genesis.md)
+- [Proposed next phase](working/next-phase.md)
 
 ### Evidence
 
@@ -43,9 +45,10 @@ Keep factual and normative authority separate:
 
 - [Decision-record rules and template](decisions/README.md)
 - [Proposed: issuance and recipient control](decisions/0001-issuance-and-recipient-control.md)
+- [Ratified: Ethereum-native scope, working name, and POAP Genesis](decisions/0002-ethereum-native-scope-name-and-poap-genesis.md)
 
 ## Decision discipline
 
 An immutable protocol magnifies early mistakes. A recommendation becomes adopted only when James explicitly approves it. Approved design work will later live in a dated specification with a self-review and separate owner-review gate.
 
-The current unsolicited-assignment direction is recorded in detail because it affects privacy and spam, but remains a provisional owner leaning.
+The current unsolicited-assignment direction is recorded in detail because it affects privacy and spam, but remains a provisional owner leaning. The Ethereum-native scope, EAP working name, and requirement to preserve existing POAPs through a Genesis set are ratified owner direction.

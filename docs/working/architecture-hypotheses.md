@@ -1,6 +1,10 @@
 # Architecture hypotheses
 
-**Status:** pre-bakeoff working notes. No architecture is approved.
+**Status:** pre-bakeoff working notes. Ethereum authority scope is owner-ratified; contract shape, domain coordination, storage layout, and record semantics remain open.
+
+## Ratified architecture boundary
+
+EAP is Ethereum-native. Ethereum Mainnet and Ethereum L2s are the authoritative data domains; an optional-Ethereum, generic carrier-neutral, or generic cross-chain core is no longer a candidate direction. Exact Mainnet/L2 authority and finality rules remain unresolved. See [DR-0002](../decisions/0002-ethereum-native-scope-name-and-poap-genesis.md).
 
 ## Frame A — token first
 
@@ -22,11 +26,11 @@ Represent awards through either a public attestation registry or holder-carried 
 
 **Falsification criterion:** reject as the core if one existing carrier's IDs, trust model, upgrade policy, service, or proof suite becomes a permanent semantic dependency.
 
-## Frame C — carrier-neutral semantics with optional projections
+## Frame C — Ethereum-native semantic records with optional projections
 
-Define stable achievement identities, immutable revisions, award/assertion records, evidence, lifecycle, and recipient responses independently. The frame may provide an optional minimal immutable Ethereum publication/admission layer and adapters for tokens, EAS, Open Badges/VCs, private proofs, and EFS.
+Define stable EAP achievement identities, immutable revisions, award/assertion records, evidence, lifecycle, and recipient responses through a minimal immutable Ethereum publication/admission layer. Tokens, EAS, Open Badges/VCs, private proofs, EFS, and other formats are explicitly scoped adapters or applications rather than coequal canonical carriers.
 
-**Strongest case:** preserves meaning across chains and carriers; separates semantic identity from one deployment; supports public and private paths; lets old records survive replacement clients and contracts.
+**Strongest case:** preserves meaning across Ethereum Mainnet/L2 domains and lossy projections; supports public and private-capable paths; lets old records survive replacement clients and successor contracts without making Ethereum optional.
 
 **Main risks:** greater specification burden; canonical encoding and identity design become consensus-critical; wallet UX is less automatic; discovery and indexing must be specified carefully; adapters can be lossy or inconsistent.
 
@@ -34,12 +38,13 @@ Define stable achievement identities, immutable revisions, award/assertion recor
 
 ## Provisional recommendation
 
-**RECOMMENDATION:** Frame C, layered as:
+**RECOMMENDATION:** Frame C, revised to honor the Ethereum-native boundary and layered as:
 
-1. **Carrier-neutral standard:** terms, identities, canonical encodings, definitions/revisions, assertions, evidence, recipient responses, lifecycle, and interoperability rules.
-2. **Optional immutable Ethereum contracts:** permissionless publication/admission, replay protection, compact events or storage, bounded canonical reads, and version discovery without global administration.
+1. **Ethereum Achievement Protocol:** terms, Ethereum-qualified identities, canonical encodings, definitions/revisions, assertions, evidence, recipient responses, lifecycle, and Mainnet/L2 authority rules.
+2. **Immutable Ethereum contracts:** permissionless publication/admission, replay protection, compact events or storage, bounded canonical reads, and version discovery without global administration.
 3. **Optional EFS profile:** artifact closure, durable content locations, mirroring, EFS-specific admission, and application discovery.
-4. **Clients/SDKs:** progress, evaluator execution, wallet ceremonies, curator lists, spam filtering, indexing, galleries, and safe media rendering.
+4. **Optional compatibility adapters:** tokens, EAS, Open Badges/VCs, private-proof presentations, and legacy imports, each declaring semantic loss.
+5. **Clients/SDKs:** progress, evaluator execution, wallet ceremonies, curator lists, spam filtering, indexing, galleries, and safe media rendering.
 
 The achievement itself is an earned semantic relationship or occurrence, not inherently an NFT. A non-transferable token can project that fact into wallet tooling. A transferable commemorative collectible, if desired, should be a separately linked artifact rather than the earned achievement.
 
@@ -58,7 +63,13 @@ An evaluator descriptor may identify a pure rule, onchain view, proof verifier, 
 
 ## EFS hypothesis
 
-EFS should be an optional artifact and application-profile adapter, not the source of achievement meaning. Semantic records commit to exact bytes and may include multiple location hints. IPFS and EFS can improve availability; neither a CID nor an onchain locator proves that bytes remain retrievable. Hash-verified HTTPS gateways and mirrors may transport content even though mutable HTTP URLs are forbidden as semantic anchors.
+EFS should be an optional artifact and application-profile adapter, not an authoritative EAP database. Semantic records commit to exact bytes and may include multiple location hints. IPFS and EFS can improve availability; neither a CID nor an onchain locator proves that bytes remain retrievable. Hash-verified HTTPS gateways and mirrors may transport content even though mutable HTTP URLs are forbidden as semantic anchors.
+
+## POAP Genesis hypothesis
+
+The Genesis set should be an Ethereum-published commitment to provenance-qualified POAP history, not a mass replacement mint. A legacy record preserves exact source-chain facts and their limitations; later holder adoption, community recognition, or organizer ratification can add stronger EAP statements without rewriting Genesis.
+
+Gnosis Chain is a bounded historical source for legacy POAP evidence, not an ongoing EAP authority domain. Publishing a commitment on Ethereum authenticates the exact imported corpus and procedure; absent a source-chain proof mechanism, it does not make Ethereum consensus retroactively verify every Gnosis fact.
 
 ## Bakeoff traces still required
 
@@ -72,7 +83,8 @@ EFS should be an optional artifact and application-profile adapter, not the sour
 - issuer rotation and compromise/backdating;
 - issuer/app disappearance and hostile fork;
 - correction, expiry, revocation, dispute, rejection, and renunciation;
-- cross-chain copy/admission;
+- Mainnet/L2 copy, replay, origin, and finality behavior;
+- legacy Gnosis POAP import, transfers, burns, conflicting archives, and missing media;
 - unwanted assignment;
 - private persona and selective presentation; and
 - import/export through tokens, EAS, Open Badges/VC, and EFS.

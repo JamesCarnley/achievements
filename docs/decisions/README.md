@@ -33,3 +33,8 @@ Date:
 ```
 
 “Confirmation evidence” should quote or closely paraphrase the owner's explicit ruling and identify its date. A proposed record may preserve a leaning, but its status stays `Proposed` until confirmation.
+
+## Current records
+
+- [DR-0001: Issuance and recipient control](0001-issuance-and-recipient-control.md) — Proposed
+- [DR-0002: Ethereum-native scope, working name, and POAP Genesis](0002-ethereum-native-scope-name-and-poap-genesis.md) — Ratified

@@ -4,13 +4,25 @@
 
 ## Open owner questions
 
-### 1. Public naming and private-capable issuance
+### 1. Mainnet and L2 authority topology
+
+EAP is Ethereum-native, but should one Mainnet deployment anchor all canonical state, should defined L2 deployments be independent authority domains, or should L2 records become canonical only through an explicit Mainnet commitment/finality rule?
+
+**Recommendation:** decide the authority and finality semantics before identifiers or contracts. Do not let a shared frontend or bridge silently create universal state.
+
+### 2. POAP Genesis cutoff and claim strength
+
+What exact cutoff closes Genesis, which deployed POAP contracts are covered, and does each entry commit full token lineage, original mint, cutoff custody, normalized metadata, or linked records for each distinct observation?
+
+**Recommendation:** use a deterministic, provenance-qualified legacy corpus with append-only recovery supplements. Never translate transferable custody into “this person attended” without separate evidence or ratification.
+
+### 3. Public naming and private-capable issuance
 
 If an issuer can act before subject acceptance, may it immediately publish the subject address? Must v1 also standardize private holder-carried awards, or is it sufficient that the semantic core does not preclude them?
 
 **Recommendation:** support named public assertions and a commit/deliver/reveal seam, while deferring production ZK machinery. Clients must clearly distinguish them. A commitment needs a high-entropy opening; `hash(address)` is not private.
 
-### 2. Portable acknowledgement versus local filtering
+### 4. Portable acknowledgement versus local filtering
 
 If unsolicited awards are allowed, should a holder's acknowledgement/pin be:
 
@@ -21,13 +33,13 @@ If unsolicited awards are allowed, should a holder's acknowledgement/pin be:
 
 **Recommendation:** hybrid. A portable positive acknowledgement lets a chosen collection travel across clients. Hiding/blocking should normally remain local or private so rejecting a defamatory or sensitive assertion does not amplify the association onchain.
 
-### 3. Stable subject identity and recovery boundary
+### 5. Stable subject identity and recovery boundary
 
-Is a subject initially an Ethereum account, a chain-neutral principal controlled by accounts, or both through profiles/adapters?
+Is a subject initially an Ethereum account, an EAP principal controlled by one or more Ethereum accounts, or both through an explicit binding history?
 
-**Recommendation:** do not freeze this until smart-account, EOA-loss, multiple-persona, and cross-chain traces are compared.
+**Recommendation:** do not freeze this until smart-account, EOA-loss, multiple-persona, and multi-L2 traces are compared.
 
-### 4. What “immutable metadata” includes
+### 6. What “immutable metadata” includes
 
 Must every translation and display asset be frozen with a definition revision, or may new non-semantic translations/accessibility descriptions be appended without changing the revision?
 
@@ -47,7 +59,8 @@ Must every translation and display asset be frozen with a definition revision, o
 - Artifact closure, retention commitments, and malicious-media policy.
 - Loss-aware token, EAS, Open Badges/VC, and private-proof projections.
 - Cryptographic agility and 50-year offline verification bundles.
-- Whether EFS earns a role as artifact-location adapter, application profile, optional record carrier, or none of these during the architecture bakeoff.
+- Whether EFS earns a role as artifact-location adapter, application profile, or neither. EFS is not a coequal source of EAP authority under the current owner ruling.
+- Genesis source contracts, cutoff blocks, manifest/root structure, recovery supplements, archive conflicts, and content-rights handling.
 
 ## Required architecture critics before Gate 1 closes
 
