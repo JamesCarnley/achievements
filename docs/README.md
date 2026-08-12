@@ -43,12 +43,14 @@ Keep factual and normative authority separate:
 - [Introductory landscape, 2026-08-11](research/2026-08-11-landscape.md)
 - [Issuance, display, and spam prior art, 2026-08-11](research/2026-08-11-issuance-display-and-spam.md)
 - [Competitor and substrate kill test, 2026-08-12](research/2026-08-12-competitor-kill-test.md)
+- [EFS v2 carrier evaluation, 2026-08-12](research/2026-08-12-efs-v2-carrier-evaluation.md)
 
 ### Decisions
 
 - [Decision-record rules and template](decisions/README.md)
 - [Proposed: issuance and recipient control](decisions/0001-issuance-and-recipient-control.md)
 - [Ratified: Ethereum-native scope, working name, and POAP Genesis](decisions/0002-ethereum-native-scope-name-and-poap-genesis.md)
+- [Ratified: staged upgradeability and frozen destination](decisions/0003-staged-upgradeability-and-frozen-destination.md)
 
 ## Decision discipline
 

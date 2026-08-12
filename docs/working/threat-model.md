@@ -27,7 +27,8 @@
 | Curator capture | De facto centralized censorship | Multiple signed lists, user choice, transparent scope/version, raw access always available |
 | Account loss or controller change | Achievement becomes stranded | Stable principal/re-binding model, smart accounts, auditable controller succession |
 | Transfer masquerading as recovery | Achievement market or identity theft | Separate controller change from semantic subject change; explicit recovery provenance |
-| Immutable contract bug | Permanent loss or corruption | Tiny core, audits, formal invariants, versioned successors, escape by coexistence rather than proxy upgrade |
+| Upgradeable validation bug or capture | Silent semantic drift, storage corruption, censorship, or indefinite admin dependence | Complete privilege/implementation history; queued, reproducible, fork-rehearsed upgrades; no reinterpretation of old bytes; objective promotion and freeze gate |
+| Frozen contract bug | Permanent loss or corruption | Tiny core, audits, formal invariants, independent reconstruction, freeze rehearsal, versioned successors, escape by coexistence rather than proxy upgrade |
 | Signature or hash obsolescence | Long-term verification failure | Algorithm identifiers, cryptographic agility at projection/bundle layers, archived test vectors |
 | Achievement-set trust list | Badge holders become automatic authority | Prohibit implicit authorization/reputation; require explicit reader policy, basis, boundedness, and anti-Sybil caveats |
 | Rarity manipulation | Misleading prestige | Keep rarity outside core and disclose population, window, data source, omissions, and signer |

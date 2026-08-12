@@ -31,7 +31,7 @@ The owner's original public framing was:
 
 ## Working interpretation
 
-- The later owner ruling resolves the earlier storage ambiguity: authoritative EAP records live on Ethereum Mainnet or defined Ethereum L2 domains. IPFS and EFS remain candidates for digest-bound metadata/media availability and application discovery, not protocol authority.
+- The later owner ruling resolves the earlier storage ambiguity: authoritative EAP records live on Ethereum Mainnet or defined Ethereum L2 domains. EFS v2 is now being evaluated as a generic typed-record/admission carrier inside those Ethereum domains as well as for digest-bound artifacts and application discovery; it is not a separate source of achievement meaning or unqualified cross-domain authority.
 - “Forbid HTTP” should mean that mutable HTTP URLs are not semantic or normative availability anchors. Hash-verified bytes may still travel through an HTTP gateway or mirror without trusting that transport.
 - Durable meaning requires separate definition revisions, awards/assertions, evidence, validator results, subject actions, lifecycle events, and reader recognition.
 - “Forever” means preserving the historical statement and exact meaning, not guaranteeing that every reader treats a revoked, expired, disputed, or renounced assertion as currently effective.
@@ -46,7 +46,7 @@ Working translation into testable properties:
 - **Censorship resistance:** direct use through public Ethereum interfaces; no mandatory company API, allowlist, frontend, or global curator.
 - **Open source:** openly licensed specifications, schemas, contracts, test vectors, and reference clients; reproducible builds where practical.
 - **Privacy:** recipient-controlled presentation, minimized public linkage, private-persona support, no mandatory phone-home verification, and a path to selective disclosure.
-- **Security:** a small auditable immutable core, explicit trust boundaries, bounded evaluation, replay protection, artifact integrity, and distinguishable failure states.
+- **Security:** a small auditable core, explicit trust boundaries, bounded evaluation, replay protection, artifact integrity, and distinguishable failure states. Early deployments may upgrade while learning under an explicit maturity profile; the Frozen core is adminless.
 
 ## Permissionlessness is not one property
 

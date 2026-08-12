@@ -1,11 +1,12 @@
 # Working requirements
 
-**Status:** Gate 1 draft. The two items under “Ratified MUST” are owner-ratified inputs. All remaining items are proposed for review and are not yet frozen.
+**Status:** Gate 1 draft. The three items under “Ratified MUST” are owner-ratified inputs. All remaining items are proposed for review and are not yet frozen.
 
 ## Ratified MUST
 
 - EAP is Ethereum-native: Ethereum Mainnet and Ethereum L2s are its authoritative data domains. Generic cross-chain and non-blockchain canonicality are not v1 requirements.
 - Existing POAPs are represented in an EAP Genesis set so their history and community continuity are not lost.
+- Early EAP contracts may be upgradeable while the protocol is being validated. Upgrade/admin authority should be minimized, and immutable contracts remain the destination as soon as they are safe to freeze. Exact controls and promotion tests remain unratified mechanisms.
 
 ## Candidate MUST
 
@@ -13,7 +14,8 @@
 
 - Anyone can publish a project/catalog and immutable achievement definition without a global administrator.
 - Canonical verification and reconstruction must not require one company's API, website, indexer, subgraph, explorer, oracle, or media host.
-- The EAP Ethereum core has no proxy, global owner, pause switch, privileged registry, or mutable fee recipient.
+- A frozen EAP Ethereum core has no proxy, global owner, pause switch, privileged registry, mutable fee recipient, or privileged resolver. Earlier validation deployments may be upgradeable only under a declared maturity profile with a complete privilege manifest, reconstructible implementation history, bounded control, and an objective freeze gate.
+- An upgrade may not silently reinterpret already admitted canonical bytes or conceal the implementation and policy basis under which a record was admitted.
 - Successor deployments coexist by explicit version; they never silently alter old records.
 - Specifications, schemas, contracts, canonicalization rules, test vectors, and reference implementations have clear open-source licenses.
 
@@ -97,12 +99,13 @@
 - Rarity reports that disclose numerator, denominator, population, window, basis, and publisher.
 - Localization, accessibility metadata, and multiple artifact mirrors.
 - Offline verification bundles with explicit freshness limits.
+- An optional Ethereum-L3 consumer profile that recognizes EAP evidence from a defined Mainnet/L2 source through an explicit bridge, proof, or checkpoint. The L3's unlock/recognition state is local application policy, not EAP source admission or unqualified current state.
 - Reproducible POAP Genesis import tooling, archive comparison, and safe offline galleries.
 
 ## Candidate DEFERRED
 
 - A production zero-knowledge achievement system.
-- Generalized non-Ethereum cross-chain interoperability and finality proofs.
+- Generalized non-Ethereum cross-chain interoperability and automatic cross-domain finality/currentness.
 - General cryptographic account-recovery protocol design.
 - Onchain storage of all artwork and evidence.
 - A universal economic anti-spam mechanism.

@@ -38,3 +38,4 @@ Date:
 
 - [DR-0001: Issuance and recipient control](0001-issuance-and-recipient-control.md) — Proposed
 - [DR-0002: Ethereum-native scope, working name, and POAP Genesis](0002-ethereum-native-scope-name-and-poap-genesis.md) — Ratified
+- [DR-0003: Staged upgradeability and frozen destination](0003-staged-upgradeability-and-frozen-destination.md) — Ratified

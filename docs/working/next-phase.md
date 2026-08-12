@@ -19,7 +19,7 @@ The inbox/display approach is valuable but is not enough by itself to justify a 
 
 If one existing open system satisfies this whole bundle or can do so through a thin, non-privileged profile, EAP should extend or collaborate rather than duplicate it.
 
-**Current research result:** none of the reviewed systems is a wholesale substitute. EAS remains a serious storage-substrate candidate, but deployment configuration matters: its direct contracts may fit, while the official Base/Optimism predeploys are upgradeable proxies and fail the current no-upgrade direction. After an independently reconstructible offchain model exists, the contract gate should compare official non-proxy Mainnet EAS v0.26, a reproducibly deployed current EAS release, and a deliberately minimal EAP kernel. See the [competitor kill test](../research/2026-08-12-competitor-kill-test.md), [CROPS profile](crops-conformance.md), and [MVP bakeoff](mvp-bakeoff.md).
+**Current research result:** none of the reviewed systems is a wholesale substitute. EFS v2 is the strongest semantic fit but is not yet a frozen or executable dependency; EAS is the mature generic-carrier baseline, but deployment configuration matters; and a minimal EAP-native carrier is the complexity control. After an independently reconstructible offchain model exists, compare a thin post-reset EFS profile when ready, a verified direct non-proxy EAS configuration, and a deliberately minimal native carrier. See the [EFS evaluation](../research/2026-08-12-efs-v2-carrier-evaluation.md), [competitor kill test](../research/2026-08-12-competitor-kill-test.md), [CROPS profile](crops-conformance.md), and [MVP bakeoff](mvp-bakeoff.md).
 
 ## Three options
 
@@ -68,9 +68,9 @@ Implement canonical encoding, identifier derivation, a deterministic reducer/imp
 
 Exit when independent implementations produce identical IDs, normalized records, rejection reasons, and commitment roots.
 
-### Gate 1D — Ethereum contract bakeoff
+### Gate 1D — Ethereum carrier bakeoff
 
-Only then compare event-only, stored-index, and hybrid immutable contracts against ordinary-RPC reconstruction, bounded enumeration, spam cost, Genesis admission, ERC-1271/delegation, gas/storage budgets, and explicit successor rules.
+Only then compare the EFS v2 profile when stable enough, direct non-proxy EAS, and an EAP-native control; within native designs, compare event-only, stored-index, and hybrid contracts. Test ordinary-RPC reconstruction, bounded enumeration, spam cost, Genesis admission, ERC-1271/delegation, gas/storage budgets, upgrade history, freeze readiness, and explicit successor rules.
 
 Exit with one measured architecture and a Solidity readiness/security packet for owner approval.
 

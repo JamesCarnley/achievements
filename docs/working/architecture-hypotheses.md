@@ -41,8 +41,8 @@ Define stable EAP achievement identities, immutable revisions, award/assertion r
 **RECOMMENDATION:** Frame C, revised to honor the Ethereum-native boundary and layered as:
 
 1. **Ethereum Achievement Protocol:** terms, Ethereum-qualified identities, canonical encodings, definitions/revisions, assertions, evidence, recipient responses, lifecycle, and Mainnet/L2 authority rules.
-2. **Immutable Ethereum contracts:** permissionless publication/admission, replay protection, compact events or storage, bounded canonical reads, and version discovery without global administration.
-3. **Optional EFS profile:** artifact closure, durable content locations, mirroring, EFS-specific admission, and application discovery.
+2. **Ethereum contracts:** permissionless publication/admission, replay protection, compact events or storage, bounded canonical reads, and version discovery. Validation deployments may be transparently upgradeable; a frozen release is adminless and changes only through explicit successors.
+3. **Candidate thin EFS v2 profile:** reusable Types, author-neutral Records, signed authored Occurrences, bounded indexes, and realm-qualified admission. This is the leading generic-carrier hypothesis, not an adopted dependency while EFS bytes and IDs remain in flux.
 4. **Optional compatibility adapters:** tokens, EAS, Open Badges/VCs, private-proof presentations, and legacy imports, each declaring semantic loss.
 5. **Clients/SDKs:** progress, evaluator execution, wallet ceremonies, curator lists, spam filtering, indexing, galleries, and safe media rendering.
 
@@ -54,7 +54,9 @@ The achievement itself is an earned semantic relationship or occurrence, not inh
 - Issued assertions, evidence bundles, and validation results are immutable occurrences.
 - Corrections, revocations, suspensions, expiry, supersession, and recipient responses are new records.
 - Publisher and issuer controller histories evolve explicitly without changing old signatures.
-- Immutable protocol deployments are replaced by opt-in successors, never proxy upgrades.
+- Early experimental/public-validation deployments may use fully disclosed and bounded proxy upgrades while semantics are being learned.
+- A frozen protocol deployment has no proxy/upgrader, owner, pause, denylist, mutable canonical registry, or privileged resolver; later change happens through opt-in successors.
+- The semantic format must stabilize before outsiders are invited to create data represented as durable, and upgrades must never silently reinterpret earlier bytes.
 - Reader recognition and client presentation are contextual and mutable by the reader/user.
 
 ## Eligibility hypothesis
@@ -63,7 +65,11 @@ An evaluator descriptor may identify a pure rule, onchain view, proof verifier, 
 
 ## EFS hypothesis
 
-EFS should be an optional artifact and application-profile adapter, not an authoritative EAP database. Semantic records commit to exact bytes and may include multiple location hints. IPFS and EFS can improve availability; neither a CID nor an onchain locator proves that bytes remain retrievable. Hash-verified HTTPS gateways and mirrors may transport content even though mutable HTTP URLs are forbidden as semantic anchors.
+EFS v2 should be evaluated as EAP's primary **generic semantic carrier**, not merely as an artifact host. Its candidate TypeRevision / Record / Envelope / Occurrence split maps cleanly to achievement definitions, assertions, evidence, lifecycle, and recipient responses while keeping authorship distinct from content. Its Realm model also gives EAP a principled way to distinguish portable signed evidence from domain-qualified admission and current state.
+
+This does not make EFS the source of achievement meaning or one global EAP authority. EAP owns the domain Types and reducers; a named Ethereum Realm supplies admission, ordering, indexes, and basis. EFS paths, folders, lenses, KEL, OS, and generic validators remain outside the thin profile unless a required trace earns them.
+
+EFS v2 is currently too unsettled to adopt as a production dependency. See the [EFS carrier evaluation](../research/2026-08-12-efs-v2-carrier-evaluation.md). Semantic records must still integrity-bind exact artifact bytes and may include plural location hints. Neither a CID nor an onchain locator proves continued availability; hash-verified transport may be used without making mutable URLs semantic anchors.
 
 ## POAP Genesis hypothesis
 

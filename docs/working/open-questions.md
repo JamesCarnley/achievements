@@ -59,7 +59,7 @@ Must every translation and display asset be frozen with a definition revision, o
 - Artifact closure, retention commitments, and malicious-media policy.
 - Loss-aware token, EAS, Open Badges/VC, and private-proof projections.
 - Cryptographic agility and 50-year offline verification bundles.
-- Whether EFS earns a role as artifact-location adapter, application profile, or neither. EFS is not a coequal source of EAP authority under the current owner ruling.
+- Whether the thin EFS v2 typed-assertion profile beats EAS and a minimal EAP-native control on stability, developer surface, gas/state, bounded queries, reconstruction, and portable evidence. EFS remains a candidate carrier vocabulary, not a coequal source of achievement meaning or unqualified global authority.
 - Genesis source contracts, cutoff blocks, manifest/root structure, recovery supplements, archive conflicts, and content-rights handling.
 
 ## Required architecture critics before Gate 1 closes

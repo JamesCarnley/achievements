@@ -5,23 +5,25 @@
 
 ## Verdict
 
-No reviewed project is a wholesale substitute for EAP's current requirement bundle. The only serious surviving substrate hypothesis is **EAP semantics on a verified non-proxy EAS deployment**. That includes the official non-proxy Mainnet v0.26 deployment as a conditional candidate as well as a reproducibly deployed current EAS release. Either could avoid writing a new universal storage contract while leaving substantial and differentiated EAP work: achievement schemas, stable semantic IDs, lifecycle, eligibility/evidence, recipient response, recognition, privacy, reconstruction, and POAP Genesis.
+No reviewed project is a wholesale substitute for EAP's current requirement bundle. EAS is the only mature generic carrier ready for an executable comparison today; a thin post-reset EFS v2 profile is the strongest future semantic-carrier hypothesis; and a deliberately minimal EAP-native carrier is the complexity control. None owns EAP semantics. See the separate [EFS v2 evaluation](2026-08-12-efs-v2-carrier-evaluation.md).
+
+A verified non-proxy EAS deployment—including Mainnet v0.26 as a conditional candidate or a reproducibly deployed current release—could avoid writing a new universal storage contract while leaving substantial and differentiated EAP work: achievement schemas, stable semantic IDs, lifecycle, eligibility/evidence, recipient response, recognition, privacy, reconstruction, and POAP Genesis.
 
 The distinction between **EAS source code** and **official EAS deployments** is decisive:
 
 - The current [EAS contracts repository](https://github.com/ethereum-attestation-service/eas-contracts) contains simple MIT-licensed `EAS` and `SchemaRegistry` contracts with no owner or upgrade function in those source contracts. Permissionless schemas and attestations, references, expiry, revocation, and delegated signatures are useful EAP building blocks.
 - Ethereum Mainnet EAS at [`0xA120…e587`](https://etherscan.io/address/0xA1207F3BBa224E2c9c3c6D5aF63D0eb1582Ce587) reports version `0.26`, points to the expected SchemaRegistry, and both live runtimes contain no `DELEGATECALL`. Mainnet SchemaRegistry bytecode matches its checked-in artifact. A clean-room EAS build using the historical source/toolchain, constructor-set immutables, and deployment inputs has not yet been completed, so EAS reproducibility remains unproven rather than inferred from a raw artifact comparison.
-- The official Base and Optimism EAS predeploys at `0x4200…0021` are upgradeable proxies. Live EIP-1967 storage on both chains identifies admin `0x4200…0018`; current EAS implementations observed were Base `0xbeb5…06ed` and Optimism `0xbec6…f7b6`. Their [Base](https://basescan.org/address/0x4200000000000000000000000000000000000021) and [Optimism](https://optimistic.etherscan.io/address/0x4200000000000000000000000000000000000021) proxy surfaces are admin-upgradeable. They fail candidate gate C2 regardless of whether the administrator is responsible.
+- The official Base and Optimism EAS predeploys at `0x4200…0021` are upgradeable proxies. Live EIP-1967 storage on both chains identifies admin `0x4200…0018`; current EAS implementations observed were Base `0xbeb5…06ed` and Optimism `0xbec6…f7b6`. Their [Base](https://basescan.org/address/0x4200000000000000000000000000000000000021) and [Optimism](https://optimistic.etherscan.io/address/0x4200000000000000000000000000000000000021) proxy surfaces are admin-upgradeable. They cannot pass Frozen gate C2d. They may still produce Public Validation evidence if their complete control surface, implementation history, and upgrade basis satisfy the stage-specific C2a/C2b tests.
 
-Therefore, **using the official Base/Optimism EAS predeploys is currently incompatible with EAP's no-owner/no-upgrade direction**. Reusing reviewed EAS source in a new, reproducible, audited, non-proxy deployment remains eligible for the bakeoff; this pass did not establish an audit claim for the current source snapshot.
+Therefore, the official Base/Optimism EAS predeploys are not eligible as **Frozen EAP cores** while upgrade authority remains. They remain useful validation controls and possible temporary carriers if labeled honestly. Reusing reviewed EAS source in a new, reproducible, audited, non-proxy deployment remains eligible for the Frozen bakeoff; this pass did not establish an audit claim for the current source snapshot.
 
 ## Hard gates
 
-This comparison is intentionally not totaled into one score. A candidate is killed as a complete substitute if it fails any ratified or likely-non-negotiable gate:
+This comparison is intentionally not totaled into one score. A candidate is killed as a **Frozen complete substitute** if it fails any ratified or likely-non-negotiable terminal gate. A lower-maturity validation deployment is instead judged against the stage-qualified CROPS rows:
 
 | Gate | What a substitute must do |
 | --- | --- |
-| Immutable authority | No proxy, global owner, upgrade admin, pause authority, or mutable service that can rewrite canonical records. |
+| Declared path to immutable authority | Validation deployments disclose and bound every control; a Frozen core has no proxy, global owner, upgrade admin, pause authority, privileged resolver, or mutable service that can rewrite canonical records. |
 | Permissionless use | Any project can define and issue in its own provenance without joining an operated platform. |
 | Ethereum authority | Ethereum Mainnet/L2 records, not a vendor database or generic multichain abstraction, are authoritative for native EAP state. |
 | Service exit | Public records can be discovered and reconstructed from ordinary RPC plus published artifacts without a canonical indexer. |
@@ -35,10 +37,10 @@ This comparison is intentionally not totaled into one score. A candidate is kill
 
 `Pass` means the candidate provides the property in its core under the reviewed configuration. `Partial` means an EAP profile or a specific deployment may add it. `Fail` means the current system contradicts or omits it. The matrix evaluates deployed/current reality, not everything the software could theoretically encode.
 
-| Candidate | Immutable authority | Permissionless | Push is not endorsement | Achievement semantics | Privacy path | Ethereum authority | RPC reconstruction | POAP Genesis | Disposition |
+| Candidate | Authority maturity | Permissionless | Push is not endorsement | Achievement semantics | Privacy path | Ethereum authority | RPC reconstruction | POAP Genesis | Disposition |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | EAS, verified non-proxy | Pass in reviewed source; reproducibility and independent security assessment pending | Pass | Partial | Fail | Partial | Pass | Partial, test required | Fail | **Bake off as substrate** |
-| Official Base/OP EAS predeploy | **Fail: upgradeable proxy** | Pass | Partial | Fail | Partial | Pass | Partial | Fail | Reject deployment; retain code/ideas |
+| Official Base/OP EAS predeploy | **At most Public Validation while upgradeable; cannot pass Frozen C2d** | Pass | Partial | Fail | Partial | Pass | Partial | Fail | Validation control if C2a/C2b pass; not a Frozen core |
 | Ethereum token/ERC family | Deployment-specific | Pass | Partial across different ERCs | Partial and fragmented | Fail | Pass | Deployment-specific/partial | Fail | Optional projections only |
 | Open Badges 3.0 / VC 2.0 | Issuer/profile-dependent | Pass | Strong issuer/holder/presentation separation; acceptance is profile-specific | Pass vocabulary, weak executable rules | Partial to strong by proof profile | Fail | Fail | Fail | Export/private-carrier profile |
 | Stampd | Pass for global contract; per-event authority remains | Pass | Fail: mint is balance membership | Narrow event model | Fail | Pass on Base | Partial | Fail | Collaborate; borrow patterns |
@@ -70,7 +72,7 @@ It does not settle EAP's hard semantic questions:
 - A resolver can enforce mutable or privileged policy. EAP schemas should use no resolver in the bakeoff; arbitrary eligibility callbacks must remain outside the universal kernel.
 - EAS's optional Indexer contract is not a canonical completeness source. The kill test must scan `Attested`/`Revoked` logs from a published deployment block and retrieve records through the base contract.
 
-If that thin schema family and reducer pass every required trace, EAP should be a semantic protocol/profile over an immutable EAS deployment rather than duplicate its generic storage mechanism. If it requires a privileged resolver, mandatory indexer, mutable registry, or authoritative side database, a minimal EAP kernel is justified.
+If that thin schema family and reducer pass every required trace, EAS becomes an eligible contender rather than an automatic winner. Apply the one selection rule in the [MVP bakeoff](../working/mvp-bakeoff.md#kill-and-pivot-conditions): eligibility gates first, then least total permanent surface and authority/dependency risk, then the predeclared DX/gas/reconstruction tie-breakers, then extension bias if still tied. EFS and the native control receive exactly the same treatment.
 
 ### Stampd: closest implementation collaborator, not a full substitute
 
@@ -117,7 +119,7 @@ The inbox/gallery decision is useful but easy to copy. EAP is viable only if it 
 
 No ingredient is unique. The integrated protocol, conformance tests, independent reconstruction, Genesis corpus, and first live integrations are the defensible public good.
 
-## Bounded EAS kill test
+## Bounded carrier kill test
 
 Before writing EAP production Solidity:
 
@@ -126,15 +128,15 @@ Before writing EAP production Solidity:
 3. Give records stable EAP semantic IDs inside their data; treat EAS UIDs as domain-specific publication occurrences.
 4. Reconstruct every public record, commitment, and public status input using ordinary RPC/logs and contract reads—no EAS indexer, subgraph, hosted API, or mutable resolver. Verify the private artifact locally only when the holder supplies it; never require its undisclosed body to be publicly reconstructible.
 5. Require two independent reducers to produce identical IDs, state, reason codes, and Genesis root.
-6. Compare three carriers: Mainnet EAS v0.26, a reproducible direct deployment of current EAS source on a local chain, and a deliberately minimal event/storage kernel. Measure gas, log completeness, schema ergonomics, delegation, and failure modes.
+6. Compare executable EAS configurations and a deliberately minimal native control immediately. Add the thin EFS v2 typed-assertion lane once its post-reset canonical Type/Record/authorship/admission/index surface is stable enough for independent vectors. Measure gas, state, log completeness, schema ergonomics, delegation, RPC reconstruction, portable identity, developer surface, and failure modes.
 
 ### Pass condition
 
-If a thin EAP schema/profile on a verified non-proxy EAS deployment satisfies all traces without authoritative side infrastructure, reuse EAS and focus EAP on semantics, conformance, Genesis, SDKs, and clients.
+If a thin EAP schema/profile on a qualifying EAS deployment satisfies all eligibility gates without authoritative side infrastructure, EAS is suitable for the current carrier-selection round and early validation. It becomes a Frozen carrier only after passing the Frozen stage. A later EFS contender reopens comparison only through the same frozen fixtures, bounds, and ranking rule—not merely by being associated with EFS.
 
 ### Kill condition
 
-If the profile needs a privileged resolver, upgradeable deployment, mandatory indexer, mutable canonical registry, unstable IDs, or hidden side database to recover EAP meaning, build the smallest immutable EAP kernel that removes exactly those dependencies.
+Any contender that needs a privileged resolver, mandatory indexer, mutable canonical registry, unstable semantic IDs, or hidden side database to recover EAP meaning is ineligible for the target Frozen profile. The native carrier may win if it passes and ranks best under the common rule; upgradeability alone is not a validation-stage kill, while an upgrade path that cannot be eliminated is a Frozen-stage kill.
 
 ## Research evidence captured in this pass
 
