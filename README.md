@@ -50,6 +50,9 @@ The exact relationship among Mainnet and multiple L2 deployments, RPC-only recon
 - [Threat model](docs/working/threat-model.md)
 - [Architecture hypotheses](docs/working/architecture-hypotheses.md)
 - [Prior-art landscape](docs/research/2026-08-11-landscape.md)
+- [Competitor and substrate kill test](docs/research/2026-08-12-competitor-kill-test.md)
+- [CROPS conformance profile](docs/working/crops-conformance.md)
+- [MVP substrate and semantics bakeoff](docs/working/mvp-bakeoff.md)
 - [Collaborators and adjacent projects](docs/working/collaborators.md)
 - [Open questions](docs/working/open-questions.md)
 - [Decision-record rules](docs/decisions/README.md)
@@ -61,4 +64,4 @@ The exact relationship among Mainnet and multiple L2 deployments, RPC-only recon
 
 ## Process
 
-The proposed next deliverable is a short authority/CROPS closure followed by the normative data model and trace bakeoff. Competitor evaluation remains a bounded falsification gate. The first executable prototype should test the data model and POAP Genesis import offchain; Solidity begins only after those semantics survive review.
+Gate 1A now has a candidate CROPS profile and bounded competitor/substrate kill test. Subject to owner approval, the recommended executable sequence is an offchain semantic vertical slice and POAP Pilot Genesis, independent reconstruction, then a fair local comparison of a verified non-proxy EAS carrier and a frozen minimal kernel. Production Solidity remains a later, separately approved gate.

@@ -19,7 +19,7 @@ The inbox/display approach is valuable but is not enough by itself to justify a 
 
 If one existing open system satisfies this whole bundle or can do so through a thin, non-privileged profile, EAP should extend or collaborate rather than duplicate it.
 
-**Current research result:** none of the reviewed systems satisfies the whole bundle. EAS, Stampd, POAP preservation projects, Open Badges, gaming platforms, and quest/credential systems each supply useful parts, but all leave at least one of ownerless Ethereum authority, service-independent reconstruction, permissionless automatic issuance with recognition separation, privacy-capable presentation, or POAP Genesis continuity outside their core. That is enough to continue through the data-model gate, not enough to assume EAP is already viable.
+**Current research result:** none of the reviewed systems is a wholesale substitute. EAS remains a serious storage-substrate candidate, but deployment configuration matters: its direct contracts may fit, while the official Base/Optimism predeploys are upgradeable proxies and fail the current no-upgrade direction. After an independently reconstructible offchain model exists, the contract gate should compare official non-proxy Mainnet EAS v0.26, a reproducibly deployed current EAS release, and a deliberately minimal EAP kernel. See the [competitor kill test](../research/2026-08-12-competitor-kill-test.md), [CROPS profile](crops-conformance.md), and [MVP bakeoff](mvp-bakeoff.md).
 
 ## Three options
 

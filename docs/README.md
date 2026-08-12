@@ -34,12 +34,15 @@ Keep factual and normative authority separate:
 - [Collaborators](working/collaborators.md)
 - [Open questions](working/open-questions.md)
 - [POAP Genesis working requirements](working/poap-genesis.md)
+- [CROPS conformance profile](working/crops-conformance.md)
+- [MVP substrate and semantics bakeoff](working/mvp-bakeoff.md)
 - [Proposed next phase](working/next-phase.md)
 
 ### Evidence
 
 - [Introductory landscape, 2026-08-11](research/2026-08-11-landscape.md)
 - [Issuance, display, and spam prior art, 2026-08-11](research/2026-08-11-issuance-display-and-spam.md)
+- [Competitor and substrate kill test, 2026-08-12](research/2026-08-12-competitor-kill-test.md)
 
 ### Decisions
 

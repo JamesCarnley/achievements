@@ -22,9 +22,9 @@ Represent awards through either a public attestation registry or holder-carried 
 
 **Strongest case:** public registries offer onchain currentness and composability; holder-carried credentials offer portable signed objects, offline verification, and better subject-controlled presentation. Both provide better issuer/subject/evidence vocabulary and standards interoperability than raw token balances.
 
-**Main risks:** generalized registries do not supply achievement identity, recipient response, executable evidence, or durable discovery; holder-carried credentials need status/currentness and delivery rules; onchain schemas and UIDs can become chain-bound identities; public attestations create correlation and spam while offchain status services reintroduce availability dependencies.
+**Main risks:** generalized registries do not supply achievement identity, recipient response, executable evidence, or durable discovery; holder-carried credentials need status/currentness and delivery rules; onchain schemas and UIDs can become chain-bound identities; public attestations create correlation and spam while offchain status services reintroduce availability dependencies. Deployment trust is separate from source-code capability: the official Base/Optimism EAS predeploys are upgradeable proxies even though direct EAS source contracts are adminless.
 
-**Falsification criterion:** reject as the core if one existing carrier's IDs, trust model, upgrade policy, service, or proof suite becomes a permanent semantic dependency.
+**Falsification criterion:** reject as the core if one existing carrier's IDs, trust model, upgrade policy, service, or proof suite becomes a permanent semantic dependency. Conversely, reuse a verified non-proxy carrier if a thin EAP profile passes the full reconstruction and lifecycle traces without privileged infrastructure.
 
 ## Frame C — Ethereum-native semantic records with optional projections
 
