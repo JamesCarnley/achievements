@@ -26,4 +26,10 @@
 - For each gap, record pinned commits, intended behavior, observed behavior, safe reproduction or interface example, whether the fix belongs in the data model, SDK, client, or app, and the decision owner. Bring confirmed EFS gaps to the EFS PM before treating a workaround as canonical.
 - A public time-window check-in establishes that a wallet checked in, not that a person watched. Organizer-linked distribution needs organizer agreement. No real signing keys or funds in the prototype, no production schema freeze, no public deployment.
 
+## POAP archive inputs for the pilot
+
+- [POAP Archive](https://poaparchive.com/) publishes an August 2026 SQLite/WebP snapshot, approximately 15 GB, with checksums and a documented schema. Its owner addresses are historical snapshot observations; its reservation fields are aggregate. Package coverage and checksum verification are still open.
+- [EveryBadge](https://ipfs.everybadge.org/) publishes a smaller 145 MB IPFS metadata root and a [per-drop corpus registry](https://github.com/mdws-org/poap-saver/tree/main/registry/corpus). Start by pinning a source version and looking up one public drop, rather than recrawling POAP or copying the full artwork corpus. Availability, coverage, and artwork rights are separate questions.
+- Proposed legacy acceptance test: resolve the selected public drop from an archived source; record the source version, content digest, chain, contract and token; independently verify historical ownership at an explicit block and validate claim-time control under the chosen policy. A media checksum is not ownership evidence. Use rights-safe metadata and do not import private reservations. This work does not block the native mint-and-view prototype.
+
 **Weekly review:** record the last tested milestone, next action, owner, any model gap, and any official fork-date change. Review on Thursdays while this launch is open.
