@@ -5,7 +5,7 @@
 ## Goal and dates
 
 - **Owner direction:** ship a public mint-and-view page for Ethereum Achievements, preserve the historical POAP archive and let eligible holders claim, and offer an “I Was There” badge for people participating in or watching Glamsterdam. Build on the real EFS v2 data model and make earned achievements visible in the EFS client.
-- **Verified:** [Ethereum Foundation announcement](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) schedules Hoodi for December 15, 2026, 19:12:24 UTC (1:12:24 p.m. Chicago). Use Hoodi as a rehearsal; mainnet activation is not announced. Keep rehearsal and mainnet badges unmistakably separate.
+- **Verified:** [Ethereum Foundation announcement](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) schedules Hoodi for December 15, 2026, 19:12:24 UTC (1:12:24 p.m. Chicago). Use Hoodi as a rehearsal; January 26, 2027 is the conditional mainnet planning target, not an activation announcement. Keep rehearsal and mainnet badges unmistakably separate.
 
 ## Milestones
 
@@ -16,7 +16,7 @@
 | EFS client display | EFS PM and Achievements PM | Verify recipient, issuer, badge definition and claim at a pinned deployment from a fresh client session. Report whether read-back is in the prototype viewer or the actual EFS client; one does not prove the other. | Standalone prototype passed; actual EFS client display is not verified |
 | Hoodi rehearsal | Achievements PM; eligibility choice by project owner | Exercise one opt-in claim flow, including duplicate/invalid behavior. If native publishing is not available, rehearse time-limited signed check-ins and retain only what participants opted to share; clearly label the rehearsal. | Planned |
 | POAP Genesis pilot and rollout | Achievements PM | Reproducible pilot for a real minted POAP, with source chain, contract/token, snapshot block, ownership evidence, and duplicate/bridge behavior. Expand coverage with completeness and rights reports; the pilot is not the full archive. | Planned |
-| Glamsterdam mainnet release | Achievements PM; project owner go/no-go | Confirm the fork date and distribution path, test the public claim and view flow, and distinguish community check-ins from organizer-backed attendance. No announcement or public deployment implied. | Mainnet date unannounced |
+| Glamsterdam mainnet release | Achievements PM; project owner go/no-go | Confirm the fork date and distribution path, test the public claim and view flow, and distinguish community check-ins from organizer-backed attendance. No announcement or public deployment implied. | January 26 conditional target; official activation unannounced |
 
 ## Constraints and gap routing
 
@@ -38,5 +38,11 @@
 - The observed next integration gaps are a supported, basis-pinned SDK read of generic Records and a way for the client to display non-File Records. The standalone viewer used a narrow `LedgerReads` adapter; do not model achievements as Files. Retest against the client pin chosen for the integration, not a newer SDK or contracts pin in isolation.
 - The [Fusaka POAP](https://poap.gallery/drops/214812) is a separate candidate for testing chain-qualified legacy evidence: the [distribution](https://ethereumupgrades.com/#poap) advertised Arbitrum One minting for a paid route. A matching on-chain receipt remains to be verified; holding a token does not establish attendance.
 - Next proof: claim once and verify it from a fresh session of the actual EFS client. December 15 remains a Hoodi rehearsal; no mainnet date verified.
+
+## December 10 weekly review
+
+- **Mainnet planning:** Core developers kept January 26, 2027 as the conditional target on [ACDC #193](https://github.com/ethereum/pm/tree/master/.github/ACDbot/artifacts/acdc/2026-12-10_193), declining the February 2 proposal. This depends on a successful Hoodi rehearsal and is not a finalized activation announcement. The Foundation's December 15 Hoodi schedule is unchanged.
+- **Native client:** The Achievements prototype is still at `2f2df60`, with its original standalone proof. The [current EFS client vendor lock](https://github.com/efs-project/client-v2/blob/main/vendor/README.md) uses SDK and fixture `032f237` (fixture seed 6, contracts `e51cfe9`); this is a retest candidate, not a compatibility claim. Next: capture one claim receipt and a fresh walletless display in the actual EFS client, using matching pins and the deployment genesis hash. Achievements PM owns the retest; EFS PM owns any confirmed SDK or client integration gaps.
+- **Legacy POAP:** Verified a successful [Arbitrum One mint receipt](https://arbiscan.io/tx/0x39850c211b167c40073d4b149570268b122ba472c264018ef5d039f84aea82f3) at block `406872102` with a mint event pairing Fusaka drop `214812` with token `7532682`. This is a provenance fixture only. The historical ownership read was unavailable from the checked RPC, and this does not prove attendance, current eligibility, or a complete archive.
 
 **Weekly review:** record the last tested milestone, next action, owner, any model gap, and any official fork-date change. Review on Thursdays while this launch is open.
