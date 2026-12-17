@@ -45,4 +45,10 @@
 - **Native client:** The Achievements prototype is still at `2f2df60`, with its original standalone proof. The [current EFS client vendor lock](https://github.com/efs-project/client-v2/blob/main/vendor/README.md) uses SDK and fixture `032f237` (fixture seed 6, contracts `e51cfe9`); this is a retest candidate, not a compatibility claim. Next: capture one claim receipt and a fresh walletless display in the actual EFS client, using matching pins and the deployment genesis hash. Achievements PM owns the retest; EFS PM owns any confirmed SDK or client integration gaps.
 - **Legacy POAP:** Verified a successful [Arbitrum One mint receipt](https://arbiscan.io/tx/0x39850c211b167c40073d4b149570268b122ba472c264018ef5d039f84aea82f3) at block `406872102` with a mint event pairing Fusaka drop `214812` with token `7532682`. This is a provenance fixture only. The historical ownership read was unavailable from the checked RPC, and this does not prove attendance, current eligibility, or a complete archive.
 
+
+## December 17 check
+
+- **Hoodi:** A post-fork finalized execution block on December 15 (`4219734`, consensus slot `4595740`, epoch `143616`) proves the testnet progressed through activation. It does not prove all-client health or a badge rehearsal. January 26 remains the mainnet planning target; [ethereum.org lists it as unconfirmed](https://ethereum.org/roadmap/glamsterdam/).
+- **Achievements:** The known claim/readback is still from the standalone local viewer. Next proof: the Achievements PM captures one local claim receipt and opens that same record in a fresh, walletless session of the actual EFS v2 client, preserving the app, SDK, client, and contracts pins and deployment identity. The legacy POAP provenance fixture stays separate.
+
 **Weekly review:** record the last tested milestone, next action, owner, any model gap, and any official fork-date change. Review on Thursdays while this launch is open.
