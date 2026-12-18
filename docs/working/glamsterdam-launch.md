@@ -5,7 +5,7 @@
 ## Goal and dates
 
 - **Owner direction:** ship a public mint-and-view page for Ethereum Achievements, preserve the historical POAP archive and let eligible holders claim, and offer an “I Was There” badge for people participating in or watching Glamsterdam. Build on the real EFS v2 data model and make earned achievements visible in the EFS client.
-- **Verified:** [Ethereum Foundation announcement](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) schedules Hoodi for December 15, 2026, 19:12:24 UTC (1:12:24 p.m. Chicago). Use Hoodi as a rehearsal; January 26, 2027 is the conditional mainnet planning target, not an activation announcement. Keep rehearsal and mainnet badges unmistakably separate.
+- **Verified:** [Ethereum Foundation announcement](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule) schedules Hoodi for December 15, 2026, 19:12:24 UTC (1:12:24 p.m. Chicago). Use Hoodi as a rehearsal; the [released mainnet consensus configuration](https://github.com/ethereum/consensus-specs/blob/v1.7.0/configs/mainnet.yaml#L792) schedules Glamsterdam (Gloas) for January 26, 2027, 14:40:23 UTC (8:40:23 a.m. Chicago), epoch 505600. This is not proof of activation or client readiness. Keep rehearsal and mainnet badges unmistakably separate.
 
 ## Milestones
 
@@ -16,7 +16,7 @@
 | EFS client display | EFS PM and Achievements PM | Verify recipient, issuer, badge definition and claim at a pinned deployment from a fresh client session. Report whether read-back is in the prototype viewer or the actual EFS client; one does not prove the other. | Standalone prototype passed; actual EFS client display is not verified |
 | Hoodi rehearsal | Achievements PM; eligibility choice by project owner | Exercise one opt-in claim flow, including duplicate/invalid behavior. If native publishing is not available, rehearse time-limited signed check-ins and retain only what participants opted to share; clearly label the rehearsal. | Planned |
 | POAP Genesis pilot and rollout | Achievements PM | Reproducible pilot for a real minted POAP, with source chain, contract/token, snapshot block, ownership evidence, and duplicate/bridge behavior. Expand coverage with completeness and rights reports; the pilot is not the full archive. | Planned |
-| Glamsterdam mainnet release | Achievements PM; project owner go/no-go | Confirm the fork date and distribution path, test the public claim and view flow, and distinguish community check-ins from organizer-backed attendance. No announcement or public deployment implied. | January 26 conditional target; official activation unannounced |
+| Glamsterdam mainnet release | Achievements PM; project owner go/no-go | Confirm the fork date and distribution path, test the public claim and view flow, and distinguish community check-ins from organizer-backed attendance. No announcement or public deployment implied. | January 26, 8:40 a.m. Chicago in released consensus configuration |
 
 ## Constraints and gap routing
 
@@ -48,7 +48,7 @@
 
 ## December 17 check
 
-- **Hoodi:** A post-fork finalized execution block on December 15 (`4219734`, consensus slot `4595740`, epoch `143616`) proves the testnet progressed through activation. It does not prove all-client health or a badge rehearsal. January 26 remains the mainnet planning target; [ethereum.org lists it as unconfirmed](https://ethereum.org/roadmap/glamsterdam/).
+- **Hoodi:** A post-fork finalized execution block on December 15 (`4219734`, consensus slot `4595740`, epoch `143616`) proves the testnet progressed through activation. It does not prove all-client health or a badge rehearsal. The earlier check preceded the release. Later on December 17, the [mainnet scheduling PR](https://github.com/ethereum/consensus-specs/pull/6010) merged and [consensus-specs v1.7.0](https://github.com/ethereum/consensus-specs/releases/tag/v1.7.0) shipped with the January 26 mainnet epoch. The pre-fork Achievements milestone is unchanged.
 - **Achievements:** The known claim/readback is still from the standalone local viewer. Next proof: the Achievements PM captures one local claim receipt and opens that same record in a fresh, walletless session of the actual EFS v2 client, preserving the app, SDK, client, and contracts pins and deployment identity. The legacy POAP provenance fixture stays separate.
 
 **Weekly review:** record the last tested milestone, next action, owner, any model gap, and any official fork-date change. Review on Thursdays while this launch is open.
